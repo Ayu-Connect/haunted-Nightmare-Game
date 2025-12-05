@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "name": "Documentation Sync",
+  "description": "Watches source files and prompts to update documentation in README or docs folder when changes occur",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx",
+      "*.py",
+      "*.java",
+      "*.go",
+      "*.rs",
+      "*.cpp",
+      "*.c",
+      "*.h",
+      "*.cs",
+      "*.rb",
+      "*.php",
+      "*.swift",
+      "*.kt",
+      "package.json",
+      "pyproject.toml",
+      "Cargo.toml",
+      "go.mod",
+      "pom.xml"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source code files have been modified. Please review the changes and update the documentation accordingly. If a README.md exists, update it with any relevant changes to functionality, API, or usage. If a /docs folder exists, update the appropriate documentation files there. Ensure the documentation accurately reflects the current state of the codebase."
+  }
+}
